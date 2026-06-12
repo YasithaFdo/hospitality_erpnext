@@ -1,0 +1,63 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:reason_code",
+ "creation": "2025-01-28 11:45:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "reason_code",
+  "description",
+  "requires_manager_approval"
+ ],
+ "fields": [
+  {
+   "description": "e.g., 'SRVC-REC' or 'POST-ERR'",
+   "fieldname": "reason_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Reason Code",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Description",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "description": "If checked, only users with Manager role can authorize this void.",
+   "fieldname": "requires_manager_approval",
+   "fieldtype": "Check",
+   "label": "Requires Manager Approval"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-06-12 16:03:37.478361",
+ "modified_by": "Administrator",
+ "module": "Hospitality Core",
+ "name": "Allowance Reason Code",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Hospitality User"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "reason_code",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}

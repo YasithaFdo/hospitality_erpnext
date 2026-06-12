@@ -1,0 +1,114 @@
+{
+ "actions": [],
+ "creation": "2025-01-28 11:00:00",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "posting_date",
+  "item",
+  "description",
+  "qty",
+  "amount",
+  "bill_to",
+  "is_void",
+  "void_reason",
+  "is_invoiced",
+  "reference_doctype",
+  "reference_name"
+ ],
+ "fields": [
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Description"
+  },
+  {
+   "default": "1",
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Qty",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount",
+   "reqd": 1
+  },
+  {
+   "default": "Guest",
+   "fieldname": "bill_to",
+   "fieldtype": "Select",
+   "label": "Bill To",
+   "options": "Guest\nCompany\nGroup",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_void",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Void"
+  },
+  {
+   "depends_on": "eval:doc.is_void==1",
+   "fieldname": "void_reason",
+   "fieldtype": "Data",
+   "label": "Void Reason"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_invoiced",
+   "fieldtype": "Check",
+   "label": "Billed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Reference DocType",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "hidden": 1,
+   "label": "Reference ID",
+   "options": "reference_doctype"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-06-12 16:02:55.284870",
+ "modified_by": "Administrator",
+ "module": "Hospitality Core",
+ "name": "Folio Transaction",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "posting_date",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}
